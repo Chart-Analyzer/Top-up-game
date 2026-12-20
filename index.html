@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>QII TOPUP - បញ្ចូលលុយហ្គេមលឿន & សុវត្ថិភាព</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0e17;
+      --card: rgba(20, 26, 44, 0.85);
+      --border: rgba(139, 92, 246, 0.25);
+      --primary: #8b5cf6;
+      --cyan: #06b6d4;
+      --gold: #f59e0b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Kantumruy Pro', 'Inter', sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(139, 92, 246, 0.18), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(6, 182, 212, 0.15), transparent 40%);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 110px;
+    }
+
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      backdrop-filter: blur(12px);
+      margin-bottom: 18px;
+    }
+
+    .brand h1 {
+      font-family: 'Inter', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      background: linear-gradient(90deg, #a78bfa, #22d3ee);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 0.5px;
+    }
+
+    .brand p {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .tg-btn {
+      background: linear-gradient(135deg, #2563eb, #06b6d4);
+      color: #fff;
+      text-decoration: none;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(6, 182, 212, 0.3);
+    }
+
+    /* Section Card */
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      backdrop-filter: blur(12px);
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .step-badge {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--primary), var(--cyan));
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    /* Games Grid */
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .game-card {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1.5px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 12px 6px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .game-card.active {
+      border-color: var(--cyan);
+      background: rgba(6, 182, 212, 0.14);
+      box-shadow: 0 0 14px rgba(6, 182, 212, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .game-icon {
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 8px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+
+    .game-name {
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    /* Inputs */
+    .input-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .input-group {
+      margin-bottom: 6px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .input-group input,
+    .input-group select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #0f172a;
+      color: #fff;
+      font-size: 14px;
+      font-family: 'Inter', 'Kantumruy Pro', sans-serif;
+      outline: none;
+    }
+
+    .input-group input:focus,
+    .input-group select:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.2);
+    }
+
+    /* Packages Grid */
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .pkg-card {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1.5px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .pkg-card.active {
+      border-color: var(--gold);
+      background: rgba(245, 158, 11, 0.12);
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.3);
+    }
+
+    .pkg-amount {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .pkg-price {
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .pkg-tag {
+      position: absolute;
+      top: -7px;
+      right: 8px;
+      background: linear-gradient(135deg, #ec4899, #8b5cf6);
+      font-size: 9px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    /* Payment Options */
+    .pay-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .pay-card {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1.5px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .pay-card.active {
+      border-color: var(--primary);
+      background: rgba(139, 92, 246, 0.16);
+      box-shadow: 0 0 12px rgba(139, 92, 246, 0.35);
+    }
+
+    .pay-title {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .pay-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Sticky Bottom Bar */
+    .checkout-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(11, 14, 23, 0.95);
+      border-top: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      padding: 12px 16px;
+      z-index: 100;
+    }
+
+    .checkout-inner {
+      max-width: 480px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .total-label {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .total-price {
+      font-family: 'Inter', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .order-btn {
+      background: linear-gradient(135deg, var(--primary), var(--cyan));
+      color: #fff;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-family: 'Kantumruy Pro', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 18px rgba(139, 92, 246, 0.45);
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 200;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 400px;
+      background: #13192b;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .close-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .summary-box {
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 13px;
+      margin-bottom: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .summary-line:last-child {
+      margin-bottom: 0;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.12);
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .khqr-box {
+      background: #fff;
+      color: #111827;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .khqr-top {
+      background: #e1232e;
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      padding: 8px;
+      letter-spacing: 1px;
+      font-size: 15px;
+    }
+
+    .khqr-body {
+      padding: 12px;
+    }
+
+    .khqr-name {
+      font-weight: 800;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .khqr-img-placeholder {
+      width: 170px;
+      height: 170px;
+      margin: 8px auto;
+      border: 2px dashed #9ca3af;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: #4b5563;
+      padding: 10px;
+      background: #f3f4f6;
+    }
+
+    .khqr-img {
+      width: 180px;
+      height: auto;
+      border-radius: 10px;
+      margin: 6px auto;
+      display: block;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn-copy {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 11px;
+      border-radius: 12px;
+      font-family: 'Kantumruy Pro', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-tg {
+      background: linear-gradient(135deg, #2563eb, #06b6d4);
+      color: #fff;
+      text-decoration: none;
+      text-align: center;
+      padding: 12px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .note {
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>QII TOPUP</h1>
+        <p>បញ្ចូលលុយហ្គេមលឿន & សុវត្ថិភាព 24/7</p>
+      </div>
+      <a href="https://t.me/qiiqii168" target="_blank" class="tg-btn">
+        💬 @qiiqii168
+      </a>
+    </header>
+
+    <!-- Step 1: Select Game -->
+    <div class="section">
+      <div class="section-title">
+        <span class="step-badge">1</span>
+        <span>ជ្រើសរើសហ្គេម (Select Game)</span>
+      </div>
+      <div class="games-grid" id="gamesGrid"></div>
+    </div>
+
+    <!-- Step 2: Player Info -->
+    <div class="section">
+      <div class="section-title">
+        <span class="step-badge">2</span>
+        <span>បញ្ចូលព័ត៌មានគណនី (Player Info)</span>
+      </div>
+      <div id="playerInputs"></div>
+    </div>
+
+    <!-- Step 3: Select Package -->
+    <div class="section">
+      <div class="section-title">
+        <span class="step-badge">3</span>
+        <span>ជ្រើសរើសកញ្ចប់ (Select Package)</span>
+      </div>
+      <div class="packages-grid" id="packagesGrid"></div>
+    </div>
+
+    <!-- Step 4: Payment Method -->
+    <div class="section">
+      <div class="section-title">
+        <span class="step-badge">4</span>
+        <span>ជ្រើសរើសការបង់ប្រាក់ (Payment)</span>
+      </div>
+      <div class="pay-grid" id="payGrid">
+        <div class="pay-card active" onclick="selectPayment(this, 'KHQR (ABA / Bakong)')">
+          <div class="pay-title">KHQR</div>
+          <div class="pay-sub">ABA / Bakong / គ្រប់ធនាគារ</div>
+        </div>
+        <div class="pay-card" onclick="selectPayment(this, 'Wing Bank')">
+          <div class="pay-title">Wing Bank</div>
+          <div class="pay-sub">ផ្ទេរប្រាក់តាម Wing</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Bottom Bar -->
+  <div class="checkout-bar">
+    <div class="checkout-inner">
+      <div>
+        <div class="total-label" id="selectedSummary">សូមជ្រើសរើសកញ្ចប់</div>
+        <div class="total-price" id="totalPrice">$0.00</div>
+      </div>
+      <button class="order-btn" onclick="openOrderModal()">បញ្ជាទិញឥឡូវ</button>
+    </div>
+  </div>
+
+  <!-- Order Confirmation & KHQR Modal -->
+  <div class="modal-overlay" id="orderModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>បញ្ជាក់ការបញ្ជាទិញ</h3>
+        <button class="close-btn" onclick="closeOrderModal()">×</button>
+      </div>
+
+      <div class="summary-box" id="modalSummary"></div>
+
+      <div class="khqr-box">
+        <div class="khqr-top">KHQR</div>
+        <div class="khqr-body">
+          <div class="khqr-name" id="accountName"></div>
+          <div id="qrContainer"></div>
+          <div style="font-size: 11px; color: #6b7280;">ស្កេនដើម្បីបង់ប្រាក់ រួចផ្ញើវិក្កយបត្រមក Telegram</div>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-copy" onclick="copyOrderText()">📋 ចម្លងព័ត៌មាន Order (Copy)</button>
+        <a id="tgOrderLink" href="#" target="_blank" class="btn-tg">✈️ ផ្ញើទៅ Telegram @qiiqii168</a>
+      </div>
+      <div class="note">បន្ទាប់ពីបង់ប្រាក់រួច សូមផ្ញើរូបវិក្កយបត្រ (Receipt) មក Admin</div>
+    </div>
+  </div>
+
+  <script>
+    // ====== 1. ការកំណត់សំខាន់ៗ (កែប្រែនៅត្រង់នេះបានស្រួល) ======
+    const CONFIG = {
+      telegramUsername: "qiiqii168",
+      accountName: "LONG SORPHEA",
+      // បើមាន Link រូបភាព KHQR ពិត សូមដាក់ជំនួស "" ខាងក្រោម
+      khqrImageUrl: ""
+    };
+
+    // ====== 2. បញ្ជីហ្គេម និងតម្លៃកញ្ចប់ ======
+    const GAMES_DATA = [
+      {
+        id: "mlbb",
+        name: "Mobile Legends",
+        icon: "⚔️",
+        bg: "linear-gradient(135deg, #3b82f6, #1d4ed8)",
+        fields: [
+          { id: "userId", label: "User ID", placeholder: "ឧ. 123456789" },
+          { id: "zoneId", label: "Server / Zone ID", placeholder: "ឧ. 2026" }
+        ],
+        packages: [
+          { amount: "86 Diamonds", price: 1.50 },
+          { amount: "172 Diamonds", price: 2.95 },
+          { amount: "257 Diamonds", price: 4.40 },
+          { amount: "706 Diamonds", price: 11.50, tag: "ពេញនិយម" },
+          { amount: "Weekly Pass", price: 1.85, tag: "HOT" },
+          { amount: "Twilight Pass", price: 8.90 }
+        ]
+      },
+      {
+        id: "ff",
+        name: "Free Fire",
+        icon: "🔥",
+        bg: "linear-gradient(135deg, #f97316, #dc2626)",
+        fields: [
+          { id: "playerId", label: "Player ID", placeholder: "បញ្ចូល Player ID" }
+        ],
+        packages: [
+          { amount: "100 Diamonds", price: 1.00 },
+          { amount: "310 Diamonds", price: 2.90 },
+          { amount: "520 Diamonds", price: 4.80 },
+          { amount: "1060 Diamonds", price: 9.50, tag: "HOT" },
+          { amount: "Weekly Membership", price: 1.80 },
+          { amount: "Monthly Membership", price: 8.50 }
+        ]
+      },
+      {
+        id: "pubg",
+        name: "PUBG Mobile",
+        icon: "🪖",
+        bg: "linear-gradient(135deg, #eab308, #a16207)",
+        fields: [
+          { id: "playerId", label: "Player ID", placeholder: "បញ្ចូល Player ID" }
+        ],
+        packages: [
+          { amount: "60 UC", price: 0.99 },
+          { amount: "325 UC", price: 4.80 },
+          { amount: "660 UC", price: 9.50, tag: "ពេញនិយម" },
+          { amount: "1800 UC", price: 23.50 }
+        ]
+      },
+      {
+        id: "roblox",
+        name: "Roblox",
+        icon: "🧱",
+        bg: "linear-gradient(135deg, #475569, #0f172a)",
+        fields: [
+          { id: "username", label: "Roblox Username", placeholder: "ឧ. Qiiqii168" }
+        ],
+        packages: [
+          { amount: "80 Robux", price: 1.20 },
+          { amount: "400 Robux", price: 5.20 },
+          { amount: "800 Robux", price: 10.20, tag: "HOT" },
+          { amount: "1700 Robux", price: 20.50 }
+        ]
+      },
+      {
+        id: "genshin",
+        name: "Genshin Impact",
+        icon: "✨",
+        bg: "linear-gradient(135deg, #06b6d4, #6366f1)",
+        fields: [
+          { id: "uid", label: "UID", placeholder: "ឧ. 800123456" },
+          {
+            id: "server",
+            label: "Server",
+            type: "select",
+            options: ["Asia", "America", "Europe", "TW/HK/MO"]
+          }
+        ],
+        packages: [
+          { amount: "Blessing of Welkin Moon", price: 4.80, tag: "HOT" },
+          { amount: "300+30 Crystals", price: 4.80 },
+          { amount: "980+110 Crystals", price: 14.50 },
+          { amount: "1980+260 Crystals", price: 28.50 }
+        ]
+      },
+      {
+        id: "hok",
+        name: "Honor of Kings",
+        icon: "👑",
+        bg: "linear-gradient(135deg, #a855f7, #ec4899)",
+        fields: [
+          { id: "playerId", label: "Player ID", placeholder: "បញ្ចូល Player ID" }
+        ],
+        packages: [
+          { amount: "80 Tokens", price: 0.99 },
+          { amount: "240 Tokens", price: 2.90 },
+          { amount: "400 Tokens", price: 4.80 },
+          { amount: "800 Tokens", price: 9.50 }
+        ]
+      }
+    ];
+
+    let selectedGame = GAMES_DATA[0];
+    let selectedPkg = null;
+    let selectedPayment = "KHQR (ABA / Bakong)";
+    let currentOrderMessage = "";
+
+    function renderGames() {
+      const grid = document.getElementById("gamesGrid");
+      grid.innerHTML = GAMES_DATA.map(game => `
+        <div class="game-card ${game.id === selectedGame.id ? 'active' : ''}" onclick="selectGame('${game.id}')">
+          <div class="game-icon" style="background: ${game.bg}">${game.icon}</div>
+          <div class="game-name">${game.name}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderInputs() {
+      const container = document.getElementById("playerInputs");
+      const isTwoCols = selectedGame.fields.length === 2;
+      container.innerHTML = `
+        <div class="${isTwoCols ? 'input-row' : ''}">
+          ${selectedGame.fields.map(f => {
+            if (f.type === "select") {
+              return `
+                <div class="input-group">
+                  <label>${f.label}</label>
+                  <select id="field_${f.id}">
+                    ${f.options.map(opt => `<option value="${opt}">${opt}</option>`).join("")}
+                  </select>
+                </div>
+              `;
+            }
+            return `
+              <div class="input-group">
+                <label>${f.label}</label>
+                <input type="text" id="field_${f.id}" placeholder="${f.placeholder}" />
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function renderPackages() {
+      const grid = document.getElementById("packagesGrid");
+      grid.innerHTML = selectedGame.packages.map((pkg, idx) => `
+        <div class="pkg-card ${selectedPkg === pkg ? 'active' : ''}" onclick="selectPackage(${idx})">
+          ${pkg.tag ? `<span class="pkg-tag">${pkg.tag}</span>` : ""}
+          <div class="pkg-amount">${pkg.amount}</div>
+          <div class="pkg-price">$${pkg.price.toFixed(2)}</div>
+        </div>
+      `).join("");
+    }
+
+    function selectGame(gameId) {
+      selectedGame = GAMES_DATA.find(g => g.id === gameId);
+      selectedPkg = null;
+      renderGames();
+      renderInputs();
+      renderPackages();
+      updateCheckoutBar();
+    }
+
+    function selectPackage(index) {
+      selectedPkg = selectedGame.packages[index];
+      renderPackages();
+      updateCheckoutBar();
+    }
+
+    function selectPayment(el, method) {
+      document.querySelectorAll(".pay-card").forEach(c => c.classList.remove("active"));
+      el.classList.add("active");
+      selectedPayment = method;
+    }
+
+    function updateCheckoutBar() {
+      const summary = document.getElementById("selectedSummary");
+      const priceEl = document.getElementById("totalPrice");
+      if (selectedPkg) {
+        summary.textContent = `${selectedGame.name} • ${selectedPkg.amount}`;
+        priceEl.textContent = `$${selectedPkg.price.toFixed(2)}`;
+      } else {
+        summary.textContent = "សូមជ្រើសរើសកញ្ចប់";
+        priceEl.textContent = "$0.00";
+      }
+    }
+
+    function openOrderModal() {
+      const infoValues = [];
+      for (const f of selectedGame.fields) {
+        const val = document.getElementById(`field_${f.id}`).value.trim();
+        if (!val) {
+          alert(`សូមបញ្ចូល ${f.label} ជាមុនសិន!`);
+          return;
+        }
+        infoValues.push(`${f.label}: ${val}`);
+      }
+
+      if (!selectedPkg) {
+        alert("សូមជ្រើសរើសកញ្ចប់ពេជ្រ ឬ Robux ជាមុនសិន!");
+        return;
+      }
+
+      const accountStr = infoValues.join(" | ");
+      currentOrderMessage =
+        `🛒 ការបញ្ជាទិញថ្មី (QII TOPUP)\n` +
+        `🎮 ហ្គេម: ${selectedGame.name}\n` +
+        `🆔 ${accountStr}\n` +
+        `💎 កញ្ចប់: ${selectedPkg.amount}\n` +
+        `💵 តម្លៃ: $${selectedPkg.price.toFixed(2)}\n` +
+        `🏦 បង់ប្រាក់: ${selectedPayment}`;
+
+      document.getElementById("modalSummary").innerHTML = `
+        <div class="summary-line"><span>ហ្គេម:</span><span>${selectedGame.name}</span></div>
+        <div class="summary-line"><span>គណនី:</span><span>${accountStr}</span></div>
+        <div class="summary-line"><span>កញ្ចប់:</span><span>${selectedPkg.amount}</span></div>
+        <div class="summary-line"><span>បង់ប្រាក់:</span><span>${selectedPayment}</span></div>
+        <div class="summary-line"><span>សរុប:</span><span>$${selectedPkg.price.toFixed(2)}</span></div>
+      `;
+
+      document.getElementById("accountName").textContent = CONFIG.accountName;
+      const qrContainer = document.getElementById("qrContainer");
+      if (CONFIG.khqrImageUrl) {
+        qrContainer.innerHTML = `<img src="${CONFIG.khqrImageUrl}" alt="KHQR" class="khqr-img" />`;
+      } else {
+        qrContainer.innerHTML = `<div class="khqr-img-placeholder">ដាក់ Link រូបភាព KHQR<br>ក្នុង CONFIG.khqrImageUrl</div>`;
+      }
+
+      document.getElementById("tgOrderLink").href =
+        `https://t.me/${CONFIG.telegramUsername}?text=${encodeURIComponent(currentOrderMessage)}`;
+
+      document.getElementById("orderModal").classList.add("show");
+    }
+
+    function closeOrderModal() {
+      document.getElementById("orderModal").classList.remove("show");
+    }
+
+    function copyOrderText() {
+      navigator.clipboard.writeText(currentOrderMessage).then(() => {
+        alert("បានចម្លងព័ត៌មាន Order រួចរាល់!");
+      });
+    }
+
+    // Init
+    renderGames();
+    renderInputs();
+    renderPackages();
+  </script>
+</body>
+</html>
